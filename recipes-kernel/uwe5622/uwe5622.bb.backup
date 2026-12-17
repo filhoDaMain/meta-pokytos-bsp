@@ -7,7 +7,7 @@ COMPATIBLE_MACHINE = "sun50i"
 inherit module
 
 BRANCH = "master"
-SRCREV = "fa9d1a6703a93a85bcf68e865ebc2726474076ad"
+SRCREV = "42f2b31c8e10364213c3b284f87e8ae0fe70dd39"
 
 SRC_URI = "\
     git://github.com/armbian/uwe5622.git;protocol=https;branch=${BRANCH} \
