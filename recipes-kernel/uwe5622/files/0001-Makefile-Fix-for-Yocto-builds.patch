@@ -1,17 +1,33 @@
-From 65b1626a28ff4d4edcaf7d96218d51a5a412f17d Mon Sep 17 00:00:00 2001
+From 1e562a93235ad85c8ac1063df8a32bd5aa50f6ee Mon Sep 17 00:00:00 2001
 From: "Andre Temprilho (filhoDaMain)" <temprilho93@gmail.com>
-Date: Sat, 31 Oct 2026 15:50:16 +0000
-Subject: [PATCH] Makefile: Fix Yocto build
+Date: Sun, 20 Dec 2026 14:22:21 +0000
+Subject: [PATCH] Makefile: Fix for Yocto builds
 
 ---
- Makefile | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ Makefile | 34 ++++++++++++++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
 
 diff --git a/Makefile b/Makefile
-index 2200980..e7a18ab 100644
+index 2200980..db6dbc4 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -1,12 +1,26 @@
+@@ -1,12 +1,42 @@
++# Config values which need to be evaluated in source files.
++# These are enabled by the out-of-tree module recipe.
++ifeq ($(CONFIG_AW_WIFI_DEVICE_UWE5622),y)
++    subdir-ccflags-y += -DCONFIG_AW_WIFI_DEVICE_UWE5622
++endif
++ifeq ($(CONFIG_AW_BIND_VERIFY),y)
++    subdir-ccflags-y += -DCONFIG_AW_BIND_VERIFY
++endif
++ifeq ($(CONFIG_AW_BIND_VERIFY),y)
++    subdir-ccflags-y += -DCONFIG_AW_BIND_VERIFY
++endif
++ifeq ($(CONFIG_SUNXI_ADDR_MGT),y)
++    subdir-ccflags-y += -DCONFIG_SUNXI_ADDR_MGT
++endif
++
++
  ifneq ($(CONFIG_AW_WIFI_DEVICE_UWE5622)$(CONFIG_RK_WIFI_DEVICE_UWE5622),)
 -obj-y += unisocwcn/
 +obj-m += unisocwcn/
@@ -30,7 +46,7 @@ index 2200980..e7a18ab 100644
 +
 +SRC := $(shell pwd)
 +all:
-+	$(MAKE) -C $(KERNEL_SRC) M=$(SRC)
++	 $(MAKE) -C $(KERNEL_SRC) M=$(SRC)
 +
 +modules_install:
 +	$(MAKE) -C $(KERNEL_SRC) M=$(SRC) modules_install
